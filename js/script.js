@@ -19,7 +19,7 @@ function formatTime(seconds) {
 
 async function getSongs(folder) {
     currFolder = folder
-    a = await fetch(`http://192.168.0.128:3000/songs/${folder}/`)
+    a = await fetch(`/songs/${folder}/`)
     let response = await a.text()
 
 
@@ -81,7 +81,7 @@ const playMusic = (track, pause = false) => {
 
 
 async function displayAlbum() {
-    let a = await fetch(`http://192.168.0.128:3000/songs/`)
+    let a = await fetch(`/songs/`)
     let response = await a.text()
     div = document.createElement("div");
     div.innerHTML = response;
@@ -92,7 +92,7 @@ async function displayAlbum() {
             let folder = e.href.split("/").slice(-2)[0]
             
             //get the metadata of the folder
-            let a = await fetch(`http://192.168.0.128:3000/songs/${folder}/info.json`)
+            let a = await fetch(`/songs/${folder}/info.json`)
             let response = await a.json()
 
             let cardContainer = document.querySelector(".cardContainer")
