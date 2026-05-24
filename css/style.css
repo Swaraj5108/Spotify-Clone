@@ -424,12 +424,20 @@ body {
         max-height: 50vh;
     }
 
+    .header {
+        height: 10vh;
+    }
+
     .card {
-        width: auto;
+        width: 90%;
     }
 
     .buttons {
         display: flex;
+    }
+
+    .buttons * {
+        padding: 2px;
     }
 
 }
